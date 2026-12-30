@@ -18,7 +18,7 @@ const commit=()=>{ const v=read(), err=checkTrip(v); if(err){ $('[data-trip-err]
 form.addEventListener('submit',e=>{ e.preventDefault(); if(commit()){ closeDlg(dlgTrip); toast('行程已更新，其他頁也會跟著用'); } });
 $('[data-share-trip]').addEventListener('click',()=>{ const t=commit(); if(t) share(`旅日和：${tripText(t)}`,shareUrl(t,root)); });
 // 行程文字
-function paint(){ const t=trip(); $$('[data-trip-label]').forEach(e=>e.textContent=t.set?`${byId[t.city].zh} ${+t.dep.slice(5,7)}/${+t.dep.slice(8)}–${+t.ret.slice(5,7)}/${+t.ret.slice(8)}・${t.people} 人`:'設定我的行程'); $$('[data-trip-line]').forEach(e=>e.textContent=tripText(t)); }
+function paint(){ const t=trip(); $$('[data-trip-label]').forEach(e=>e.textContent=t.set?`${byId[t.city].zh} ${+t.dep.slice(5,7)}/${+t.dep.slice(8)}–${+t.ret.slice(5,7)}/${+t.ret.slice(8)}・${t.people} 人`:'設定我的行程'); $$('[data-trip-line]').forEach(e=>e.replaceChildren(...tripText(t).split('　').map(x=>Object.assign(document.createElement('span'),{textContent:x})))); }
 document.addEventListener('trip',paint); paint();
 // 任何「用這組日期」「就去這裡」按鈕
 document.addEventListener('click',e=>{ const p=e.target.closest('[data-pick]'); if(p){ const v=JSON.parse(p.dataset.pick); saveTrip({...v,dated:true}); toast('已設成我的行程'); return; } const g=e.target.closest('[data-go]'); if(g){ saveTrip({city:g.dataset.go}); toast(`目的地改成${byId[g.dataset.go].zh}`); } });
@@ -26,5 +26,5 @@ window.addEventListener('storage',e=>{ if(e.key==='tabibiyori.trip') document.di
 // 首頁頁首
 const th=$('.top-home'); if(th){ const f=()=>th.classList.toggle('stuck',scrollY>innerHeight*.86); addEventListener('scroll',f,{passive:true}); f(); }
 const mods={ home:1,flights:1,stay:1,money:1,budget:1,taxi:1,phrases:1,entry:1,seasons:1,shopping:1,draw:1,city:1,about:1 }; const pg=document.body.dataset.page;
-if(mods[pg]) import(`./pages/${pg}.js?v=__V__`).catch(e=>{ console.error(e); toast('這一頁的互動功能沒有載入，請重新整理'); });
-if('serviceWorker' in navigator&&location.protocol==='https:') addEventListener('load',()=>navigator.serviceWorker.register(`${root}sw.js`).catch(()=>{}));
+if(mods[pg]) import(`./pages/${pg}.js?v=__V__`).then(()=>{ document.body.dataset.ready='1'; }).catch(e=>{ console.error(e); toast('這一頁的互動功能沒有載入，請重新整理'); });
+if('serviceWorker' in navigator&&isSecureContext) addEventListener('load',()=>navigator.serviceWorker.register(`${root}sw.js`).catch(()=>{}));

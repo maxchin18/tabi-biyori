@@ -24,7 +24,7 @@ export function page({ path, page, title, desc, body, v, cities, og='og.jpg', he
 <header class="top${home?' top-home':''}"><div class="top-in">
 <a class="brand" href="${root}" aria-label="旅日和首頁">${img(root,'icon-teru',240,240,'','brand-i','')}<span><b>旅日和</b><small>Tabi Biyori</small></span></a>
 <nav class="nav" aria-label="主選單">${NAV.map(([h,t,e,k])=>`<a href="${href(h)}"${k===page&&!h.startsWith('#')?' aria-current="page"':''}><b>${t}</b><small>${e}</small></a>`).join('')}<button type="button" data-open="tools"><b>全部工具</b><small>All tools</small></button><a class="nav-dot" href="${root}phrases/" aria-label="日文小卡" title="日文小卡"><span lang="ja">あ</span></a></nav>
-<button type="button" class="chip-trip" data-open="trip" aria-haspopup="dialog"><span data-trip-label>設定行程</span></button>
+<button type="button" class="chip-trip" data-open="trip" aria-haspopup="dialog"><span data-trip-label>設定我的行程</span></button>
 </div></header>
 <main id="main">${body(root)}</main>
 <footer class="foot"><div class="foot-art" aria-hidden="true">${img(root,'footer',2400,420)}</div><div class="foot-in"><div class="foot-a"><p class="foot-b">旅日和</p><p>「日和」是日文裡的好天氣，也是剛剛好的日子。這裡整理從台灣去日本會用到的工具，免費、不用註冊。</p></div>
