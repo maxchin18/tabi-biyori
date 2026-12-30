@@ -1,0 +1,57 @@
+name: 更新票價並部署
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '20 1 * * *' # 台灣時間每天 09:20
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: 抓今天的票價紀錄
+        if: github.event_name != 'push'
+        run: npm run fares
+
+      - run: npm test
+      - run: npm run build
+      - name: 用瀏覽器跑一遍
+        run: npm run test:browser
+
+      - name: 存回票價紀錄
+        if: github.event_name != 'push'
+        run: |
+          git add data/fares.json data/fare-history.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "票價紀錄 $(TZ=Asia/Taipei date +%F)"
+          git push
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+          include-hidden-files: true
+      - id: deploy
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,2 @@
+import { $, toast } from '../lib/ui.js'; import { wipe } from '../lib/store.js';
+let armed; $('#wipe').addEventListener('click',e=>{ const b=e.currentTarget; if(!armed){ b.textContent='再按一次，行程和清單都會清空'; armed=setTimeout(()=>{ armed=0; b.textContent='清掉我的紀錄'; },4000); return; } clearTimeout(armed); armed=0; wipe(); b.textContent='清掉我的紀錄'; toast('已清空這台裝置的紀錄'); document.dispatchEvent(new CustomEvent('trip')); });

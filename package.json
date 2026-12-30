@@ -1,0 +1,13 @@
+{
+  "name": "tabi-biyori",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "fares": "node scripts/fetch-fares.mjs",
+    "build": "node build.mjs",
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test tests/logic.test.mjs",
+    "test:browser": "node tests/browser.mjs"
+  }
+}

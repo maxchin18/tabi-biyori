@@ -1,0 +1,5 @@
+import { $, $$, toast } from '../lib/ui.js'; import { get, set, trip, byId } from '../lib/store.js'; import { today, diffDays } from '../lib/dates.js';
+let C=get('checks',{}); const all=$$('[data-ck]');
+function paint(){ const n=all.filter(i=>i.checked).length, t=trip(), k=diffDays(today(),t.dep); $('#ck-say').textContent=`${n}／${all.length} 項完成${t.set&&t.dated?`，距離${byId[t.city].zh}還有 ${k} 天`:''}`; $('#ck-bar').style.width=n/all.length*100+'%'; }
+all.forEach(i=>{ i.checked=!!C[i.dataset.ck]; i.addEventListener('change',()=>{ C={...get('checks',{}),[i.dataset.ck]:i.checked}; set('checks',C); paint(); if(all.every(x=>x.checked)) toast('全部完成，旅途愉快'); }); }); $$('.ck a').forEach(a=>a.addEventListener('click',e=>e.stopPropagation()));
+let armed; $('#ck-reset').addEventListener('click',e=>{ const b=e.currentTarget; if(!armed){ b.textContent='再按一次就清空'; armed=setTimeout(()=>{ armed=0; b.textContent='全部重來'; },3500); return; } clearTimeout(armed); armed=0; b.textContent='全部重來'; set('checks',{}); all.forEach(i=>i.checked=false); paint(); toast('已清空'); }); $('#ck-print').addEventListener('click',()=>print()); document.addEventListener('trip',paint); paint();
