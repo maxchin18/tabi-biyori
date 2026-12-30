@@ -15,6 +15,100 @@
    "stops": 0,
    "checked": "2026-12-30T08:27:58+08:00",
    "url": "https://farethai.com/flights/khh-kix/",
+   "list": [
+    {
+     "dep": "2027-01-06",
+     "ret": "2027-01-08",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 13792
+    },
+    {
+     "dep": "2027-01-08",
+     "ret": "2027-01-13",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 13942
+    },
+    {
+     "dep": "2027-01-11",
+     "ret": "2027-01-15",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 13987
+    },
+    {
+     "dep": "2027-02-15",
+     "ret": "2027-02-19",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 13988
+    },
+    {
+     "dep": "2027-03-05",
+     "ret": "2027-03-10",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 13988
+    },
+    {
+     "dep": "2027-05-09",
+     "ret": "2027-05-14",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 13988
+    },
+    {
+     "dep": "2027-06-02",
+     "ret": "2027-06-06",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 13988
+    },
+    {
+     "dep": "2027-02-28",
+     "ret": "2027-03-05",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 13989
+    },
+    {
+     "dep": "2027-05-27",
+     "ret": "2027-05-31",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 13990
+    },
+    {
+     "dep": "2027-05-08",
+     "ret": "2027-05-13",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 14129
+    },
+    {
+     "dep": "2027-04-12",
+     "ret": "2027-04-16",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 14132
+    }
+   ],
+   "typical": {
+    "lcc": 8200,
+    "fsc": 14500
+   },
    "monthly": [
     {
      "m": "2027-01",
@@ -40,7 +134,8 @@
      "m": "2027-06",
      "p": 13988
     }
-   ]
+   ],
+   "src": "FareThai"
   },
   {
    "o": "KHH",
@@ -54,6 +149,108 @@
    "stops": 0,
    "checked": "2026-12-30T08:27:55+08:00",
    "url": "https://farethai.com/flights/khh-nrt/",
+   "list": [
+    {
+     "dep": "2027-01-08",
+     "ret": "2027-01-11",
+     "airline": "捷星日本 Jetstar Japan",
+     "lcc": true,
+     "stops": 0,
+     "price": 9489
+    },
+    {
+     "dep": "2027-01-02",
+     "ret": "2027-01-09",
+     "airline": "捷星日本 Jetstar Japan",
+     "lcc": true,
+     "stops": 0,
+     "price": 9695
+    },
+    {
+     "dep": "2026-12-31",
+     "ret": "2027-01-05",
+     "airline": "亞洲航空 AirAsia",
+     "lcc": true,
+     "stops": 0,
+     "price": 9820
+    },
+    {
+     "dep": "2027-01-07",
+     "ret": "2027-01-10",
+     "airline": "亞洲航空 AirAsia",
+     "lcc": true,
+     "stops": 0,
+     "price": 9825
+    },
+    {
+     "dep": "2027-01-05",
+     "ret": "2027-01-10",
+     "airline": "亞洲航空 AirAsia",
+     "lcc": true,
+     "stops": 0,
+     "price": 9877
+    },
+    {
+     "dep": "2027-04-08",
+     "ret": "2027-04-13",
+     "airline": "捷星日本 Jetstar Japan",
+     "lcc": true,
+     "stops": 0,
+     "price": 9945
+    },
+    {
+     "dep": "2027-01-09",
+     "ret": "2027-01-14",
+     "airline": "亞洲航空 AirAsia",
+     "lcc": true,
+     "stops": 0,
+     "price": 10053
+    },
+    {
+     "dep": "2027-01-06",
+     "ret": "2027-01-09",
+     "airline": "捷星日本 Jetstar Japan",
+     "lcc": true,
+     "stops": 0,
+     "price": 10100
+    },
+    {
+     "dep": "2027-01-10",
+     "ret": "2027-01-15",
+     "airline": "亞洲航空 AirAsia",
+     "lcc": true,
+     "stops": 0,
+     "price": 10124
+    },
+    {
+     "dep": "2027-04-07",
+     "ret": "2027-04-14",
+     "airline": "捷星日本 Jetstar Japan",
+     "lcc": true,
+     "stops": 0,
+     "price": 10324
+    },
+    {
+     "dep": "2027-02-11",
+     "ret": "2027-02-16",
+     "airline": "捷星日本 Jetstar Japan",
+     "lcc": true,
+     "stops": 1,
+     "price": 10350
+    },
+    {
+     "dep": "2027-03-11",
+     "ret": "2027-03-14",
+     "airline": "捷星日本 Jetstar Japan",
+     "lcc": true,
+     "stops": 0,
+     "price": 10595
+    }
+   ],
+   "typical": {
+    "lcc": 11200,
+    "fsc": 9500
+   },
    "monthly": [
     {
      "m": "2026-12",
@@ -75,7 +272,8 @@
      "m": "2027-04",
      "p": 9945
     }
-   ]
+   ],
+   "src": "FareThai"
   },
   {
    "o": "TPE",
@@ -89,6 +287,116 @@
    "stops": 0,
    "checked": "2026-12-30T08:27:32+08:00",
    "url": "https://farethai.com/flights/tpe-fuk/",
+   "list": [
+    {
+     "dep": "2027-02-21",
+     "ret": "2027-02-25",
+     "airline": "星宇航空 STARLUX",
+     "lcc": false,
+     "stops": 0,
+     "price": 12338
+    },
+    {
+     "dep": "2027-02-11",
+     "ret": "2027-02-17",
+     "airline": "星宇航空 STARLUX",
+     "lcc": false,
+     "stops": 0,
+     "price": 12365
+    },
+    {
+     "dep": "2027-02-23",
+     "ret": "2027-02-25",
+     "airline": "星宇航空 STARLUX",
+     "lcc": false,
+     "stops": 0,
+     "price": 12394
+    },
+    {
+     "dep": "2027-02-15",
+     "ret": "2027-02-22",
+     "airline": "星宇航空 STARLUX",
+     "lcc": false,
+     "stops": 0,
+     "price": 12395
+    },
+    {
+     "dep": "2027-01-10",
+     "ret": "2027-01-15",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 12400
+    },
+    {
+     "dep": "2027-01-13",
+     "ret": "2027-01-15",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 12490
+    },
+    {
+     "dep": "2027-03-07",
+     "ret": "2027-03-11",
+     "airline": "星宇航空 STARLUX",
+     "lcc": false,
+     "stops": 0,
+     "price": 12512
+    },
+    {
+     "dep": "2027-02-24",
+     "ret": "2027-03-03",
+     "airline": "星宇航空 STARLUX",
+     "lcc": false,
+     "stops": 0,
+     "price": 12521
+    },
+    {
+     "dep": "2027-01-07",
+     "ret": "2027-01-12",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 12530
+    },
+    {
+     "dep": "2027-01-08",
+     "ret": "2027-01-15",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 12584
+    },
+    {
+     "dep": "2027-06-01",
+     "ret": "2027-06-06",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 12608
+    },
+    {
+     "dep": "2027-05-24",
+     "ret": "2027-05-26",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 12612
+    },
+    {
+     "dep": "2027-04-12",
+     "ret": "2027-04-15",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 12613
+    }
+   ],
+   "typical": {
+    "lcc": 7300,
+    "fsc": 13800
+   },
    "monthly": [
     {
      "m": "2027-01",
@@ -114,7 +422,8 @@
      "m": "2027-06",
      "p": 12608
     }
-   ]
+   ],
+   "src": "FareThai"
   },
   {
    "o": "TPE",
@@ -128,6 +437,116 @@
    "stops": 0,
    "checked": "2026-12-30T08:27:07+08:00",
    "url": "https://farethai.com/flights/tpe-kix/",
+   "list": [
+    {
+     "dep": "2027-01-06",
+     "ret": "2027-01-13",
+     "airline": "泰國獅子航空 Thai Lion Air",
+     "lcc": true,
+     "stops": 0,
+     "price": 7221
+    },
+    {
+     "dep": "2027-01-05",
+     "ret": "2027-01-10",
+     "airline": "泰國獅子航空 Thai Lion Air",
+     "lcc": true,
+     "stops": 0,
+     "price": 7257
+    },
+    {
+     "dep": "2027-05-18",
+     "ret": "2027-05-25",
+     "airline": "樂桃航空 Peach",
+     "lcc": true,
+     "stops": 0,
+     "price": 7357
+    },
+    {
+     "dep": "2027-01-06",
+     "ret": "2027-01-13",
+     "airline": "泰越捷航空 Thai Vietjet",
+     "lcc": true,
+     "stops": 0,
+     "price": 7363
+    },
+    {
+     "dep": "2027-05-25",
+     "ret": "2027-06-01",
+     "airline": "泰國獅子航空 Thai Lion Air",
+     "lcc": true,
+     "stops": 0,
+     "price": 7365
+    },
+    {
+     "dep": "2027-05-16",
+     "ret": "2027-05-20",
+     "airline": "樂桃航空 Peach",
+     "lcc": true,
+     "stops": 0,
+     "price": 7371
+    },
+    {
+     "dep": "2027-05-25",
+     "ret": "2027-06-01",
+     "airline": "樂桃航空 Peach",
+     "lcc": true,
+     "stops": 0,
+     "price": 7392
+    },
+    {
+     "dep": "2027-01-07",
+     "ret": "2027-01-11",
+     "airline": "亞洲航空 AirAsia",
+     "lcc": true,
+     "stops": 0,
+     "price": 7501
+    },
+    {
+     "dep": "2027-05-25",
+     "ret": "2027-06-01",
+     "airline": "台灣虎航 Tigerair",
+     "lcc": true,
+     "stops": 0,
+     "price": 7526
+    },
+    {
+     "dep": "2027-04-21",
+     "ret": "2027-04-25",
+     "airline": "樂桃航空 Peach",
+     "lcc": true,
+     "stops": 0,
+     "price": 7916
+    },
+    {
+     "dep": "2027-02-21",
+     "ret": "2027-02-24",
+     "airline": "樂桃航空 Peach",
+     "lcc": true,
+     "stops": 0,
+     "price": 7930
+    },
+    {
+     "dep": "2027-06-08",
+     "ret": "2027-06-12",
+     "airline": "樂桃航空 Peach",
+     "lcc": true,
+     "stops": 0,
+     "price": 8036
+    },
+    {
+     "dep": "2027-01-01",
+     "ret": "2027-01-04",
+     "airline": "國泰航空 Cathay Pacific",
+     "lcc": false,
+     "stops": 0,
+     "price": 10328
+    }
+   ],
+   "typical": {
+    "lcc": 8200,
+    "fsc": 12700
+   },
    "monthly": [
     {
      "m": "2027-01",
@@ -149,7 +568,8 @@
      "m": "2027-06",
      "p": 8036
     }
-   ]
+   ],
+   "src": "FareThai"
   },
   {
    "o": "TPE",
@@ -163,6 +583,108 @@
    "stops": 0,
    "checked": "2026-12-30T08:27:03+08:00",
    "url": "https://farethai.com/flights/tpe-nrt/",
+   "list": [
+    {
+     "dep": "2027-02-17",
+     "ret": "2027-02-23",
+     "airline": "酷航 Scoot",
+     "lcc": true,
+     "stops": 0,
+     "price": 6532
+    },
+    {
+     "dep": "2027-03-17",
+     "ret": "2027-03-24",
+     "airline": "酷航 Scoot",
+     "lcc": true,
+     "stops": 0,
+     "price": 6711
+    },
+    {
+     "dep": "2027-02-17",
+     "ret": "2027-02-23",
+     "airline": "樂桃航空 Peach",
+     "lcc": true,
+     "stops": 0,
+     "price": 7374
+    },
+    {
+     "dep": "2027-02-21",
+     "ret": "2027-02-25",
+     "airline": "酷航 Scoot",
+     "lcc": true,
+     "stops": 0,
+     "price": 7716
+    },
+    {
+     "dep": "2027-02-18",
+     "ret": "2027-02-25",
+     "airline": "酷航 Scoot",
+     "lcc": true,
+     "stops": 0,
+     "price": 7895
+    },
+    {
+     "dep": "2027-02-18",
+     "ret": "2027-02-25",
+     "airline": "樂桃航空 Peach",
+     "lcc": true,
+     "stops": 0,
+     "price": 8110
+    },
+    {
+     "dep": "2027-03-17",
+     "ret": "2027-03-24",
+     "airline": "捷星日本 Jetstar Japan",
+     "lcc": true,
+     "stops": 0,
+     "price": 8163
+    },
+    {
+     "dep": "2027-05-08",
+     "ret": "2027-05-12",
+     "airline": "台灣虎航 Tigerair",
+     "lcc": true,
+     "stops": 0,
+     "price": 8199
+    },
+    {
+     "dep": "2027-04-18",
+     "ret": "2027-04-21",
+     "airline": "樂桃航空 Peach",
+     "lcc": true,
+     "stops": 0,
+     "price": 8234
+    },
+    {
+     "dep": "2027-02-21",
+     "ret": "2027-02-25",
+     "airline": "樂桃航空 Peach",
+     "lcc": true,
+     "stops": 0,
+     "price": 8427
+    },
+    {
+     "dep": "2027-06-01",
+     "ret": "2027-06-08",
+     "airline": "捷星日本 Jetstar Japan",
+     "lcc": true,
+     "stops": 0,
+     "price": 8461
+    },
+    {
+     "dep": "2027-01-10",
+     "ret": "2027-01-14",
+     "airline": "新加坡航空 Singapore Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 13173
+    }
+   ],
+   "typical": {
+    "lcc": 8700,
+    "fsc": 14700
+   },
    "monthly": [
     {
      "m": "2027-01",
@@ -188,7 +710,8 @@
      "m": "2027-06",
      "p": 8461
     }
-   ]
+   ],
+   "src": "FareThai"
   },
   {
    "o": "TPE",
@@ -202,6 +725,60 @@
    "stops": 0,
    "checked": "2026-12-30T08:27:10+08:00",
    "url": "https://farethai.com/flights/tpe-oka/",
+   "list": [
+    {
+     "dep": "2027-01-05",
+     "ret": "2027-01-10",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 9800
+    },
+    {
+     "dep": "2027-01-12",
+     "ret": "2027-01-18",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 9804
+    },
+    {
+     "dep": "2027-03-28",
+     "ret": "2027-03-31",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 9837
+    },
+    {
+     "dep": "2027-01-08",
+     "ret": "2027-01-14",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 9903
+    },
+    {
+     "dep": "2027-01-11",
+     "ret": "2027-01-15",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 9903
+    },
+    {
+     "dep": "2027-02-15",
+     "ret": "2027-02-20",
+     "airline": "中華航空 China Airlines",
+     "lcc": false,
+     "stops": 0,
+     "price": 9903
+    }
+   ],
+   "typical": {
+    "lcc": 4500,
+    "fsc": 10200
+   },
    "monthly": [
     {
      "m": "2027-01",
@@ -215,7 +792,8 @@
      "m": "2027-03",
      "p": 9837
     }
-   ]
+   ],
+   "src": "FareThai"
   }
  ]
 }

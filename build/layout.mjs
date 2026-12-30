@@ -35,7 +35,7 @@ export function page({ path, page, title, desc, body, v, cities, og='og.jpg', he
 <dialog class="dlg dlg-tools" id="dlg-tools" aria-labelledby="dt-h"><div class="dlg-h"><h2 id="dt-h">全部工具</h2><button type="button" class="x" data-close aria-label="關閉">×</button></div><div class="tool-list">${TOOLS.map(t=>`<a href="${root}${t[1]}">${img(root,'icon-'+t[0],240,240)}<span><b>${t[2]}</b><small>${t[3]}</small></span></a>`).join('')}</div></dialog>
 <dialog class="dlg dlg-trip" id="dlg-trip" aria-labelledby="dr-h"><form method="dialog" id="trip-form" novalidate><div class="dlg-h"><h2 id="dr-h">我的行程</h2><button type="button" class="x" data-close aria-label="關閉">×</button></div><p class="dlg-p">設定一次，機票、住宿、匯率、預算都會跟著用。只存在你這台裝置。</p>
 <fieldset class="city-pick"><legend>想去哪裡</legend>${cities.map(c=>`<label><input type="radio" name="city" value="${c.id}"><span>${img(root,'city-'+c.id,560,460)}<b>${c.zh}</b></span></label>`).join('')}</fieldset>
-<div class="f-row"><label class="f">從哪裡出發<select name="origin"></select></label><label class="f">幾個人<select name="people">${[1,2,3,4,5,6,7,8].map(n=>`<option value="${n}">${n} 人</option>`).join('')}</select></label></div>
+<div class="f-row"><label class="f">從哪裡出發<select name="origin"></select></label>${who}</div><div class="f-row" data-kids hidden></div>
 <div class="f-row"><label class="f">出發<input type="date" name="dep" required></label><label class="f">回來<input type="date" name="ret" required></label></div>
 <p class="trip-sum" data-trip-sum aria-live="polite"></p><p class="err" data-trip-err role="alert"></p>
 <div class="dlg-f"><button type="submit" class="btn">存好了</button><button type="button" class="btn ghost" data-share-trip>分享行程連結</button></div></form></dialog>
@@ -43,4 +43,5 @@ export function page({ path, page, title, desc, body, v, cities, og='og.jpg', he
 <noscript><p class="nojs">互動工具需要開啟 JavaScript；城市介紹、日文小卡和檢查清單不開也能看。</p></noscript>
 <script type="module" src="${root}assets/js/app.js?v=${v}"></script></body></html>`;
 }
+export const who = `<label class="f">大人<select name="people">${[1,2,3,4,5,6,7,8].map(n=>`<option value="${n}">${n} 位</option>`).join('')}</select></label><label class="f">小孩（17 歲以下）<select name="kidn">${[0,1,2,3,4].map(n=>`<option value="${n}">${n?n+' 位':'沒有'}</option>`).join('')}</select></label>`;
 export const head = (root,icon,h,p) => `<section class="ph"><div class="ph-art" aria-hidden="true">${img(root,'cloud',360,150,'','ph-c1','')}${img(root,'cloud',360,150,'','ph-c2','')}</div><div class="wrap ph-in">${img(root,icon,icon.startsWith('city')?560:240,icon.startsWith('city')?460:240,'','ph-i','')}<div><h1>${h}</h1><p>${p}</p></div></div><div class="ph-hill" aria-hidden="true">${img(root,'hills-page',2000,290,'','','')}</div></section>`;
