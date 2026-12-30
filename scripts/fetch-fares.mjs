@@ -50,11 +50,13 @@ async function moreRoutes(token,have,checked){
 }
 // 新資料蓋舊資料；來源這次沒給的航線，日期還沒過就先留著（畫面會標「較舊的紀錄」）
 export function mergeFares(old, fresh, monthly, day){
+  const pick=({dep,ret,airline,lcc,stops,price,checked})=>({dep,ret,airline,lcc,stops,price,checked});
+  const kept=r=>(r?.list||[]).map(x=>pick({...x,checked:x.checked||r.checked})).filter(x=>x.dep>=day && diffDays(x.checked.slice(0,10),day)<=KEEP_DAYS); // 沿用的日期保留原本的查價時間
   const key=r=>`${r.o}-${r.dest}`, prev=new Map((old?.routes||[]).map(r=>[key(r),r])), out=new Map();
   for(const r of fresh){ const k=key(r); if(out.has(k) && out.get(k).price<=r.price) continue; out.set(k,{ ...r, src:r.src||'FareThai',
     monthly:r.monthly?.length?r.monthly:monthly[k]||(prev.get(k)?.monthly||[]).filter(m=>m.m>=day.slice(0,7)), typical:r.typical||prev.get(k)?.typical||null,
-    list:cheapest([r,...(r.list||(prev.get(k)?.list||[]).filter(x=>x.dep>=day))].map(({dep,ret,airline,lcc,stops,price})=>({dep,ret,airline,lcc,stops,price}))) }); }
-  for(const [k,r] of prev) if(!out.has(k) && r.dep>=day && diffDays(r.checked.slice(0,10),day)<=KEEP_DAYS) out.set(k,r);
+    list:cheapest([pick(r),...(r.list?r.list.map(x=>pick({...x,checked:r.checked})):kept(prev.get(k)).filter(x=>!(x.dep===r.dep&&x.ret===r.ret&&x.airline===r.airline)))]) }); }
+  for(const [k,r] of prev){ if(out.has(k)) continue; const list=cheapest(kept({...r,list:[r,...(r.list||[])]})); if(list.length) out.set(k,{ ...r, ...list[0], list }); }
   return [...out.values()];
 }
 // 每個出發地到每座城市，每天留一個最低價（東京有成田、羽田，取低的）

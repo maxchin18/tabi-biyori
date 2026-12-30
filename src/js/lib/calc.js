@@ -18,6 +18,18 @@ export function taxRefund(lines){
   let net=0, tax=0; for(const l of lines){ const p=+l.price||0; const n=p/(1+l.rate/100); net+=n; tax+=p-n; }
   const ok = Math.floor(net+1e-6) >= 5000; return { net:Math.floor(net+1e-6), tax:Math.floor(tax+1e-6), ok, back: ok?Math.floor(tax+1e-6):0, short: ok?0:Math.max(0,5000-Math.floor(net+1e-6)) };
 }
+// 同一出發地、同一城市的票價合成一條（東京有成田、羽田）：先拿掉出發日已過的，再重新找最低價。每筆日期保留自己的機場、來源和查價時間
+export function joinFares(routes, day){
+  const by=new Map(), out=[]; for(const r of routes){ const k=`${r.o}-${r.city}`; by.set(k,[...(by.get(k)||[]),r]); }
+  for(const rs of by.values()){
+    const seen=new Set(), mo={}, list=rs.flatMap(r=>[r,...r.list].map(x=>({ dep:x.dep, ret:x.ret, airline:x.airline, lcc:!!x.lcc, stops:+x.stops||0, price:x.price, checked:x.checked||r.checked, dest:r.dest, url:r.url, src:r.src, typical:r.typical })))
+      .filter(x=>x.dep>=day).sort((a,b)=>a.price-b.price||(a.dep<b.dep?-1:1)).filter(x=>{ const k=[x.dest,x.dep,x.ret,x.airline].join('|'); return !seen.has(k)&&seen.add(k); });
+    if(!list.length) continue;
+    for(const r of rs) for(const x of r.monthly) if(x.m>=day.slice(0,7)) mo[x.m]=Math.min(mo[x.m]??Infinity,x.p);
+    out.push({ o:rs[0].o, city:rs[0].city, ...list[0], list, monthly:Object.keys(mo).sort().map(m=>({m,p:mo[m]})) });
+  }
+  return out;
+}
 export const STYLES = {
   save:{ t:'省著玩', hotel:0, food:3500, move:1200, fun:1500, shop:2000 },
   easy:{ t:'剛剛好', hotel:1, food:6500, move:1800, fun:3000, shop:5000 },

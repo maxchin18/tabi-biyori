@@ -1,5 +1,5 @@
 // 外部資料：全部可在瀏覽器直接讀取，失敗時回傳 null 或快取
-import { get, set, CITIES, PLACE, ORIGINS } from './store.js'; import { root } from './ui.js'; import { isDate, today } from './dates.js';
+import { get, set, CITIES, PLACE, ORIGINS } from './store.js'; import { root } from './ui.js'; import { joinFares } from './calc.js'; import { isDate, today } from './dates.js';
 const fin=x=>typeof x==='number'&&Number.isFinite(x), rd=x=>{ if(!fin(x)) throw new Error('不是數字'); return Math.round(x); };
 const J=async(u,ms=9000)=>{ const r=await fetch(u,{signal:AbortSignal.timeout?AbortSignal.timeout(ms):undefined}); if(!r.ok) throw new Error(r.status); return r.json(); };
 const once={}; const memo=(k,f)=>once[k]??=f();
@@ -12,7 +12,7 @@ export const weather=()=>memo('wx',async()=>{ const w=await cached('wx',18e5,asy
 const okDay=r=>r&&fin(r.price)&&r.price>0&&isDate(r.dep)&&isDate(r.ret)&&r.ret>=r.dep&&typeof r.airline==='string';
 const okFare=r=>r&&Object.hasOwn(ORIGINS,r.o)&&Object.hasOwn(PLACE,r.city)&&okDay(r)&&/^https:\/\/(farethai|www\.aviasales)\.com\//.test(r.url);
 const okMonth=m=>/^\d{4}-(0[1-9]|1[0-2])$/.test(m?.m)&&fin(m.p)&&m.p>0;
-export const fares=()=>memo('fares',async()=>{ try{ const d=await J(`${root}data/fares.json`); return { ...d, routes:d.routes.filter(okFare).map(r=>({...r,monthly:Array.isArray(r.monthly)?r.monthly.filter(okMonth):[], list:Array.isArray(r.list)?r.list.filter(okDay):[r], typical:fin(r.typical?.lcc)&&fin(r.typical?.fsc)?r.typical:null})) }; }catch{ return null; } });
+export const fares=()=>memo('fares',async()=>{ try{ const d=await J(`${root}data/fares.json`); return { ...d, routes:joinFares(d.routes.filter(okFare).map(r=>({...r,monthly:Array.isArray(r.monthly)?r.monthly.filter(okMonth):[], list:Array.isArray(r.list)?r.list.filter(okDay):[r], typical:fin(r.typical?.lcc)&&fin(r.typical?.fsc)?r.typical:null})),today()) }; }catch{ return null; } });
 export const fareHistory=()=>memo('fh',async()=>{ try{ return Object.fromEntries(Object.entries(await J(`${root}data/fare-history.json`)).filter(([,a])=>Array.isArray(a)).map(([k,a])=>[k,a.filter(x=>isDate(x?.[0])&&fin(x[1])&&x[1]>0)])); }catch{ return {}; } });
 export async function translate(t){ const d=await J('https://api.mymemory.translated.net/get?'+new URLSearchParams({q:t,langpair:'zh-TW|ja'}),12000); if(d.quotaFinished||+d.responseStatus!==200||!d.responseData?.translatedText) throw new Error('quota'); const a=document.createElement('textarea'); a.innerHTML=d.responseData.translatedText; return a.value; }
 // 天氣代碼 → [圖示, 說法]
